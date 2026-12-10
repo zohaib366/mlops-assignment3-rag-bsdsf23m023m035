@@ -1,0 +1,9 @@
+ragas==0.2.15
+langchain-openai==0.3.12
+langchain-community==0.3.21
+fastembed==0.5.1
+httpx
+pandas
+tabulate
+matplotlib
+locust==2.32.6

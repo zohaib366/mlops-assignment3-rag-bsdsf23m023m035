@@ -1,0 +1,23 @@
+groups:
+- name: rag-alerts
+  rules:
+  - alert: HighP95Latency
+    expr: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{service="gateway",path="/query"}[1m]))) > 5
+    for: 1m
+    labels: { severity: warning }
+    annotations: { summary: "P95 /query latency above 5s" }
+  - alert: HighErrorRate
+    expr: sum(rate(http_requests_total{service="gateway",status=~"5.."}[1m])) / clamp_min(sum(rate(http_requests_total{service="gateway"}[1m])), 1e-9) > 0.05
+    for: 1m
+    labels: { severity: critical }
+    annotations: { summary: "Gateway 5xx error rate above 5%" }
+  - alert: ServiceDown
+    expr: up == 0
+    for: 30s
+    labels: { severity: critical }
+    annotations: { summary: "{{ $labels.job }} instance {{ $labels.instance }} is down" }
+  - alert: LLMFailures
+    expr: sum(rate(llm_errors_total[2m])) > 0.1
+    for: 1m
+    labels: { severity: warning }
+    annotations: { summary: "LLM API failures detected" }
