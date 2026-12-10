@@ -1,0 +1,24 @@
+{
+  "label": "chunk512_ov0.0",
+  "k3": {
+    "hit_rate": 0.825,
+    "precision": 0.392,
+    "mrr": 0.646,
+    "avg_retrieval_ms": 83.2,
+    "n": 40
+  },
+  "k5": {
+    "hit_rate": 0.925,
+    "precision": 0.32,
+    "mrr": 0.67,
+    "avg_retrieval_ms": 81.5,
+    "n": 40
+  },
+  "k8": {
+    "hit_rate": 0.975,
+    "precision": 0.266,
+    "mrr": 0.677,
+    "avg_retrieval_ms": 80.3,
+    "n": 40
+  }
+}

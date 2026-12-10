@@ -31,6 +31,8 @@ if os.getenv("REDIS_URL"):
 class QueryReq(BaseModel):
     question: str = Field(min_length=3, max_length=1000)
     top_k: int | None = Field(default=None, ge=1, le=20)
+    retrieve_only: bool = False   # evaluation: return retrieved chunks without calling the LLM
+    retrieve_only: bool = False   # evaluation: return retrieved chunks without calling the LLM
 
 
 @app.post("/query")
@@ -57,6 +59,8 @@ async def query(req: QueryReq):
                 "section": c.get("section"), "score": round(c["score"], 4)} for c in chunks]
     contexts = [c.get("text", "") for c in chunks]
     t1 = time.perf_counter()
+    if req.retrieve_only:
+        return {"sources": sources, "contexts": contexts, "latency_ms": {"retrieval": (t1 - t0) * 1000}}
 
     if not chunks or chunks[0]["score"] < MIN_SCORE:
         QUERIES.labels(SERVICE, "abstained").inc()
@@ -94,3 +98,12 @@ async def query(req: QueryReq):
 @app.get("/health")
 async def health():
     return {"status": "ok", "replica": socket.gethostname()}
+
+
+from fastapi.responses import HTMLResponse
+from pathlib import Path as _P
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def ui():
+    return (_P(__file__).parent / "static" / "index.html").read_text()

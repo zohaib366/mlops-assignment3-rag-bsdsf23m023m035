@@ -1,0 +1,65 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>ClaimWise · Insurance Policy Assistant</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:#212121;color:#ececec;display:flex;height:100vh}
+aside{width:260px;background:#171717;padding:12px;display:flex;flex-direction:column;gap:6px}
+.new{display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:14px;border:1px solid #333;background:none;color:#ececec;text-align:left}
+.new:hover,.hist:hover{background:#2a2a2a}.label{font-size:12px;color:#8e8e8e;margin:14px 8px 4px}
+.hist{font-size:13px;padding:8px 10px;border-radius:8px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cfcfcf}
+.foot{margin-top:auto;font-size:11px;color:#777;padding:8px;line-height:1.5}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{padding:14px 20px;font-weight:600;font-size:17px;border-bottom:1px solid #2c2c2c}header span{color:#8e8e8e;font-weight:400;font-size:13px;margin-left:8px}
+#chat{flex:1;overflow-y:auto;padding:24px 0}.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.msg{display:flex;margin:18px 0}.user{justify-content:flex-end}
+.bubble{max-width:85%;line-height:1.6;font-size:15px;white-space:pre-wrap}
+.user .bubble{background:#303030;padding:10px 16px;border-radius:20px}
+.bot .bubble{padding:4px 0}.av{width:30px;height:30px;border-radius:50%;background:#10a37f;display:flex;align-items:center;justify-content:center;font-size:14px;margin-right:12px;flex-shrink:0}
+.abst{color:#f0b35a}.chips{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;background:#2f2f2f;border:1px solid #3d3d3d;padding:3px 10px;border-radius:12px;color:#bdbdbd}
+.meta{font-size:11px;color:#777;margin-top:6px}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;background:#aaa;border-radius:50%;animation:b 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}@keyframes b{0%,80%,100%{opacity:.2}40%{opacity:1}}
+#welcome{text-align:center;margin-top:12vh}#welcome h2{font-size:28px;font-weight:600;margin-bottom:24px}
+.sugg{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin:0 auto}
+.s{border:1px solid #3a3a3a;border-radius:12px;padding:12px 14px;text-align:left;font-size:14px;cursor:pointer;color:#cfcfcf}.s:hover{background:#2a2a2a}
+.s b{display:block;color:#ececec;font-weight:500}
+footer{padding:12px 20px 18px}form{max-width:760px;margin:0 auto;display:flex;background:#303030;border-radius:26px;padding:6px 6px 6px 18px;align-items:flex-end}
+textarea{flex:1;background:none;border:0;color:#ececec;font-size:15px;resize:none;outline:none;max-height:160px;padding:10px 0;font-family:inherit}
+#send{width:38px;height:38px;border-radius:50%;border:0;background:#ececec;color:#171717;font-size:18px;cursor:pointer}#send:disabled{background:#555;cursor:default}
+.note{text-align:center;font-size:11px;color:#777;margin-top:8px}
+@media(max-width:800px){aside{display:none}.sugg{grid-template-columns:1fr}}
+</style></head><body>
+<aside><button class=new onclick="reset()">✎ New chat</button><div class=label>Recent</div><div id=hist></div>
+<div class=foot>ClaimWise RAG · MLOps Assignment 03<br>Muhammad Zohaib (BSDSF23M023)<br>Muhammad Shahid (BSDSF23M035)<br><a href="docs" style="color:#8e8e8e">API docs</a></div></aside>
+<main><header>ClaimWise <span>UBL Insurers policy assistant</span></header>
+<div id=chat><div class=wrap id=msgs>
+<div id=welcome><h2>What would you like to know about your policy?</h2><div class=sugg>
+<div class=s><b>Motor insurance</b>Does motor insurance cover damage caused by flooding?</div>
+<div class=s><b>Home insurance</b>Does home insurance cover theft? What conditions apply?</div>
+<div class=s><b>Travel insurance</b>What is the difference between domestic and international travel insurance coverage?</div>
+<div class=s><b>Exclusions</b>What are the main exclusions under the motor insurance policy?</div></div></div>
+</div></div>
+<footer><form id=f><textarea id=q rows=1 placeholder="Ask about coverage, exclusions, claims..."></textarea><button id=send>↑</button></form>
+<div class=note>Answers come only from UBL policy documents and cite their sources. Verify important details with your insurer.</div></footer></main>
+<script>
+const msgs=document.getElementById('msgs'),q=document.getElementById('q'),send=document.getElementById('send'),chat=document.getElementById('chat');
+document.querySelectorAll('.s').forEach(s=>s.onclick=()=>{q.value=s.childNodes[1].textContent;ask()});
+q.addEventListener('input',()=>{q.style.height='auto';q.style.height=q.scrollHeight+'px'});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
+document.getElementById('f').onsubmit=e=>{e.preventDefault();ask()};
+function reset(){msgs.innerHTML='';location.reload()}
+function add(cls,html){const w=document.getElementById('welcome');if(w)w.remove();const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;msgs.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function esc(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
+async function ask(){const text=q.value.trim();if(!text||send.disabled)return;q.value='';q.style.height='auto';send.disabled=true;
+add('user','<div class=bubble>'+esc(text)+'</div>');
+const h=document.createElement('div');h.className='hist';h.textContent=text;document.getElementById('hist').prepend(h);
+const b=add('bot','<div class=av>✦</div><div class=bubble><span class=dots><span></span><span></span><span></span></span></div>');const bub=b.querySelector('.bubble');
+try{const r=await fetch('query',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:text})});const d=await r.json();
+if(!r.ok){bub.innerHTML='<span class=abst>'+esc(d.detail||('Error '+r.status))+'</span>';}
+else{let html='<div'+(d.abstained?' class=abst':'')+'>'+esc(d.answer)+'</div>';
+if(d.sources&&d.sources.length){const u=[...new Set(d.sources.map(x=>x.source.replace(/-Policy-Wording\.pdf|\.pdf/g,'').replace(/-/g,' ')+' · p.'+x.page))];
+html+='<div class=chips>'+u.map(x=>'<span class=chip>📄 '+esc(x)+'</span>').join('')+'</div>'}
+const L=d.latency_ms||{};html+='<div class=meta>'+Math.round(L.total||0)+' ms'+(L.llm?' · LLM '+Math.round(L.llm)+' ms':'')+(d.tokens?' · '+(d.tokens.input+d.tokens.output)+' tokens':'')+'</div>';bub.innerHTML=html}
+}catch(e){bub.innerHTML='<span class=abst>Network error, please retry</span>'}
+send.disabled=false;chat.scrollTop=chat.scrollHeight;q.focus()}
+</script></body></html>

@@ -5,6 +5,7 @@ COPY services/gateway/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY common ./common
 COPY services/gateway/app.py .
+COPY services/gateway/static ./static
 ENV SERVICE_NAME=gateway PYTHONUNBUFFERED=1
 RUN useradd -m app && mkdir -p /data/docs && chown -R app /app /data
 USER app
