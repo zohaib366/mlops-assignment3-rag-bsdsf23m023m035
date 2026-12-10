@@ -1,0 +1,369 @@
+nohup: ignoring input
+##### load tests Thu Dec 10 18:09:22 UTC 2026
+=== scaling stateless services to 1 replicas ===
+ Container mlops-assignment3-rag-bsdsf23m023m035-cadvisor-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-alertmanager-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-qdrant2-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-nginx-exporter-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-loki-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-ingestion-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-ingestion-2 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-qdrant1-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-qdrant3-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-lb-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-promtail-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-redis-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-prometheus-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-grafana-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-mockllm-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-2 Stopping 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-2 Stopped 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-2 Removing 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-2 Removed 
+--- replicas=1 users=1 ---
+[2026-12-10 18:09:48,835] codespaces-c88aa6/INFO/locust.main: Starting Locust 2.32.6
+[2026-12-10 18:09:48,835] codespaces-c88aa6/INFO/locust.main: Run time limit set to 20 seconds
+[2026-12-10 18:09:48,836] codespaces-c88aa6/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-12-10 18:09:48,837] codespaces-c88aa6/INFO/locust.runners: All users spawned: {"RagUser": 1} (1 total users)
+[2026-12-10 18:10:08,576] codespaces-c88aa6/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-10 18:10:08,679] codespaces-c88aa6/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /query                                                                            11     0(0.00%) |    738     320     956    800 |    0.61        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                        11     0(0.00%) |    738     320     956    800 |    0.61        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /query                                                                                800    850    900    900    950    960    960    960    960    960    960     11
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            800    850    900    900    950    960    960    960    960    960    960     11
+
+--- replicas=1 users=10 ---
+[2026-12-10 18:10:16,664] codespaces-c88aa6/INFO/locust.main: Starting Locust 2.32.6
+[2026-12-10 18:10:16,665] codespaces-c88aa6/INFO/locust.main: Run time limit set to 20 seconds
+[2026-12-10 18:10:16,667] codespaces-c88aa6/INFO/locust.runners: Ramping to 10 users at a rate of 10.00 per second
+[2026-12-10 18:10:16,668] codespaces-c88aa6/INFO/locust.runners: All users spawned: {"RagUser": 10} (10 total users)
+[2026-12-10 18:10:36,432] codespaces-c88aa6/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-10 18:10:36,467] codespaces-c88aa6/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /query                                                                            98     0(0.00%) |   1035      33    2160    940 |    5.02        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                        98     0(0.00%) |   1035      33    2160    940 |    5.02        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /query                                                                                960   1300   1400   1500   1700   1800   2000   2200   2200   2200   2200     98
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            960   1300   1400   1500   1700   1800   2000   2200   2200   2200   2200     98
+
+--- replicas=1 users=25 ---
+[2026-12-10 18:10:44,480] codespaces-c88aa6/INFO/locust.main: Starting Locust 2.32.6
+[2026-12-10 18:10:44,482] codespaces-c88aa6/INFO/locust.main: Run time limit set to 20 seconds
+[2026-12-10 18:10:44,485] codespaces-c88aa6/INFO/locust.runners: Ramping to 25 users at a rate of 10.00 per second
+[2026-12-10 18:10:46,488] codespaces-c88aa6/INFO/locust.runners: All users spawned: {"RagUser": 25} (25 total users)
+[2026-12-10 18:11:04,201] codespaces-c88aa6/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-10 18:11:04,327] codespaces-c88aa6/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /query                                                                           191     0(0.00%) |   1314      79    3607   1100 |    9.81        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       191     0(0.00%) |   1314      79    3607   1100 |    9.81        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /query                                                                               1100   1500   1700   1900   2300   2900   3400   3400   3600   3600   3600    191
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                           1100   1500   1700   1900   2300   2900   3400   3400   3600   3600   3600    191
+
+--- replicas=1 users=50 ---
+[2026-12-10 18:11:12,253] codespaces-c88aa6/INFO/locust.main: Starting Locust 2.32.6
+[2026-12-10 18:11:12,255] codespaces-c88aa6/INFO/locust.main: Run time limit set to 20 seconds
+[2026-12-10 18:11:12,257] codespaces-c88aa6/INFO/locust.runners: Ramping to 50 users at a rate of 10.00 per second
+[2026-12-10 18:11:16,265] codespaces-c88aa6/INFO/locust.runners: All users spawned: {"RagUser": 50} (50 total users)
+[2026-12-10 18:11:31,985] codespaces-c88aa6/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-10 18:11:32,069] codespaces-c88aa6/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /query                                                                           345     0(0.00%) |   1582      44    4018   1500 |   17.42        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       345     0(0.00%) |   1582      44    4018   1500 |   17.42        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /query                                                                               1500   1900   2000   2100   2500   3100   3600   3800   4000   4000   4000    345
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                           1500   1900   2000   2100   2500   3100   3600   3800   4000   4000   4000    345
+
+--- replicas=1 users=100 ---
+[2026-12-10 18:11:39,900] codespaces-c88aa6/INFO/locust.main: Starting Locust 2.32.6
+[2026-12-10 18:11:39,902] codespaces-c88aa6/INFO/locust.main: Run time limit set to 20 seconds
+[2026-12-10 18:11:39,903] codespaces-c88aa6/INFO/locust.runners: Ramping to 100 users at a rate of 10.00 per second
+[2026-12-10 18:11:48,934] codespaces-c88aa6/INFO/locust.runners: All users spawned: {"RagUser": 100} (100 total users)
+[2026-12-10 18:11:59,702] codespaces-c88aa6/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-10 18:11:59,795] codespaces-c88aa6/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /query                                                                           575     0(0.00%) |   1630      53    3509   1600 |   28.94        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       575     0(0.00%) |   1630      53    3509   1600 |   28.94        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /query                                                                               1600   1900   2100   2200   2400   2700   2900   3100   3500   3500   3500    575
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                           1600   1900   2100   2200   2400   2700   2900   3100   3500   3500   3500    575
+
+=== scaling stateless services to 2 replicas ===
+ Container mlops-assignment3-rag-bsdsf23m023m035-prometheus-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-grafana-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-qdrant2-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-alertmanager-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-ingestion-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-ingestion-2 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-2 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-qdrant1-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-qdrant3-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-nginx-exporter-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-lb-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-2 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-loki-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-cadvisor-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-2 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-redis-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-2 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-promtail-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-mockllm-1 Running 
+--- replicas=2 users=1 ---
+[2026-12-10 18:12:33,272] codespaces-c88aa6/INFO/locust.main: Starting Locust 2.32.6
+[2026-12-10 18:12:33,273] codespaces-c88aa6/INFO/locust.main: Run time limit set to 20 seconds
+[2026-12-10 18:12:33,274] codespaces-c88aa6/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-12-10 18:12:33,275] codespaces-c88aa6/INFO/locust.runners: All users spawned: {"RagUser": 1} (1 total users)
+[2026-12-10 18:12:53,071] codespaces-c88aa6/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-10 18:12:53,129] codespaces-c88aa6/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /query                                                                            11     0(0.00%) |    619     178     861    630 |    0.60        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                        11     0(0.00%) |    619     178     861    630 |    0.60        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /query                                                                                630    690    740    740    750    860    860    860    860    860    860     11
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            630    690    740    740    750    860    860    860    860    860    860     11
+
+--- replicas=2 users=10 ---
+[2026-12-10 18:13:01,327] codespaces-c88aa6/INFO/locust.main: Starting Locust 2.32.6
+[2026-12-10 18:13:01,328] codespaces-c88aa6/INFO/locust.main: Run time limit set to 20 seconds
+[2026-12-10 18:13:01,329] codespaces-c88aa6/INFO/locust.runners: Ramping to 10 users at a rate of 10.00 per second
+[2026-12-10 18:13:01,331] codespaces-c88aa6/INFO/locust.runners: All users spawned: {"RagUser": 10} (10 total users)
+[2026-12-10 18:13:21,052] codespaces-c88aa6/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-10 18:13:21,144] codespaces-c88aa6/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /query                                                                           113     0(0.00%) |    738      36    1422    760 |    5.70        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       113     0(0.00%) |    738      36    1422    760 |    5.70        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /query                                                                                760    860    930    960   1000   1100   1200   1300   1400   1400   1400    113
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            760    860    930    960   1000   1100   1200   1300   1400   1400   1400    113
+
+--- replicas=2 users=25 ---
+[2026-12-10 18:13:29,415] codespaces-c88aa6/INFO/locust.main: Starting Locust 2.32.6
+[2026-12-10 18:13:29,416] codespaces-c88aa6/INFO/locust.main: Run time limit set to 20 seconds
+[2026-12-10 18:13:29,419] codespaces-c88aa6/INFO/locust.runners: Ramping to 25 users at a rate of 10.00 per second
+[2026-12-10 18:13:31,426] codespaces-c88aa6/INFO/locust.runners: All users spawned: {"RagUser": 25} (25 total users)
+[2026-12-10 18:13:49,183] codespaces-c88aa6/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-10 18:13:49,256] codespaces-c88aa6/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /query                                                                           239     0(0.00%) |    970      68    2588    850 |   12.05        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       239     0(0.00%) |    970      68    2588    850 |   12.05        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /query                                                                                850   1000   1200   1400   1600   1900   2100   2300   2600   2600   2600    239
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            850   1000   1200   1400   1600   1900   2100   2300   2600   2600   2600    239
+
+--- replicas=2 users=50 ---
+[2026-12-10 18:13:58,082] codespaces-c88aa6/INFO/locust.main: Starting Locust 2.32.6
+[2026-12-10 18:13:58,091] codespaces-c88aa6/INFO/locust.main: Run time limit set to 20 seconds
+[2026-12-10 18:13:58,104] codespaces-c88aa6/INFO/locust.runners: Ramping to 50 users at a rate of 10.00 per second
+[2026-12-10 18:14:02,115] codespaces-c88aa6/INFO/locust.runners: All users spawned: {"RagUser": 50} (50 total users)
+[2026-12-10 18:14:17,617] codespaces-c88aa6/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-10 18:14:17,704] codespaces-c88aa6/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /query                                                                           522  305(58.43%) |    635       1    3603    110 |   26.65       15.57
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       522  305(58.43%) |    635       1    3603    110 |   26.65       15.57
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /query                                                                                130    970   1100   1200   1600   2000   2900   3100   3600   3600   3600    522
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            130    970   1100   1200   1600   2000   2900   3100   3600   3600   3600    522
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+262                POST /query: HTTP 502                                                                               
+43                 POST /query: HTTP 503                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+--- replicas=2 users=100 ---
+[2026-12-10 18:14:26,811] codespaces-c88aa6/INFO/locust.main: Starting Locust 2.32.6
+[2026-12-10 18:14:26,812] codespaces-c88aa6/INFO/locust.main: Run time limit set to 20 seconds
+[2026-12-10 18:14:26,813] codespaces-c88aa6/INFO/locust.runners: Ramping to 100 users at a rate of 10.00 per second
+[2026-12-10 18:14:35,838] codespaces-c88aa6/INFO/locust.runners: All users spawned: {"RagUser": 100} (100 total users)
+[2026-12-10 18:14:46,647] codespaces-c88aa6/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-10 18:14:46,729] codespaces-c88aa6/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /query                                                                           594     0(0.00%) |   1553      90    2835   1600 |   29.85        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       594     0(0.00%) |   1553      90    2835   1600 |   29.85        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /query                                                                               1600   1800   1900   2000   2200   2300   2400   2500   2800   2800   2800    594
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                           1600   1800   1900   2000   2200   2300   2400   2500   2800   2800   2800    594
+
+=== scaling stateless services to 4 replicas ===
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-2 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-3 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-4 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-promtail-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-cadvisor-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-ingestion-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-ingestion-2 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-mockllm-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-2 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-3 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-4 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-nginx-exporter-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-2 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-3 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-4 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-qdrant1-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-alertmanager-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-qdrant2-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-qdrant3-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-redis-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-prometheus-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-lb-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-loki-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-1 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-2 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-3 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-4 Running 
+ Container mlops-assignment3-rag-bsdsf23m023m035-grafana-1 Running 
+035-embedding-1 Recreate 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-2 Recreate 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-3 Creating 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-4 Creating 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-3 Creating 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-4 Creating 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-4 Creating 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-3 Creating 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-3 Creating 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-2 Recreate 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-1 Recreate 
+ Container mlops-assignment3-rag-bsdsf23m023m035-ingestion-2 Recreate 
+ Container mlops-assignment3-rag-bsdsf23m023m035-mockllm-1 Recreate 
+ Container mlops-assignment3-rag-bsdsf23m023m035-ingestion-1 Recreate 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-1 Recreate 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-1 Recreate 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-2 Recreate 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-2 Recreate 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-4 Created 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-3 Created 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-4 Created 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-4 Created 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-3 Created 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-4 Created 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-3 Created 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-3 Created 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-2 Recreated 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-1 Recreated 
+ Container mlops-assignment3-rag-bsdsf23m023m035-mockllm-1 Recreated 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-2 Recreated 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-1 Recreated 
+ Container mlops-assignment3-rag-bsdsf23m023m035-ingestion-2 Recreated 
+ Container mlops-assignment3-rag-bsdsf23m023m035-ingestion-1 Recreated 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-2 Recreated 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-1 Recreated 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-1 Recreated 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-2 Recreated 
+ Container mlops-assignment3-rag-bsdsf23m023m035-mockllm-1 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-2 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-2 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-4 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-1 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-ingestion-1 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-mockllm-1 Started 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-2 Started 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-3 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-2 Started 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-1 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-4 Started 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-3 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-1 Started 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-4 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-ingestion-1 Started 
+ Container mlops-assignment3-rag-bsdsf23m023m035-ingestion-2 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-ingestion-2 Started 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-3 Started 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-1 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-1 Started 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-3 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-3 Started 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-1 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-4 Started 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-3 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-1 Started 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-4 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-3 Started 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-4 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-1 Started 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-2 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-3 Started 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-2 Starting 
+ Container mlops-assignment3-rag-bsdsf23m023m035-retrieval-4 Started 
+ Container mlops-assignment3-rag-bsdsf23m023m035-generation-4 Started 
+ Container mlops-assignment3-rag-bsdsf23m023m035-embedding-2 Started 
+ Container mlops-assignment3-rag-bsdsf23m023m035-gateway-2 Started 
+--- replicas=4 users=1 ---
+[2026-12-10 18:14:45,956] codespaces-c88aa6/INFO/locust.main: Starting Locust 2.32.6
+[2026-12-10 18:14:45,960] codespaces-c88aa6/INFO/locust.main: Run time limit set to 20 seconds
+[2026-12-10 18:14:45,964] codespaces-c88aa6/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-12-10 18:14:45,965] codespaces-c88aa6/INFO/locust.runners: All users spawned: {"RagUser": 1} (1 total users)

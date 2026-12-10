@@ -1,0 +1,3 @@
+Method,Name,Error,Occurrences
+POST,/query,CatchResponseError('HTTP 503'),20
+POST,/query,CatchResponseError('HTTP 502'),262

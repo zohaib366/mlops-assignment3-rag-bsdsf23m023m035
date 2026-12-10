@@ -20,8 +20,11 @@ ABSTAIN = "I don't have enough information in the provided policy documents to a
 
 app = FastAPI(title="generation")
 logger = instrument(app)
-client = AsyncOpenAI(base_url=LLM_BASE_URL, api_key=os.getenv("LLM_API_KEY", "missing"),
-                     timeout=float(os.getenv("LLM_TIMEOUT", "30")), max_retries=0)
+# Several API keys (comma-separated LLM_API_KEYS) are rotated round-robin; on a 429 the next key is tried.
+_KEYS = [k.strip() for k in os.getenv("LLM_API_KEYS", os.getenv("LLM_API_KEY", "missing")).split(",") if k.strip()]
+_CLIENTS = [AsyncOpenAI(base_url=LLM_BASE_URL, api_key=k, timeout=float(os.getenv("LLM_TIMEOUT", "30")), max_retries=0)
+            for k in _KEYS]
+_next = 0
 
 TOKENS = Counter("llm_tokens_total", "LLM tokens", ["service", "type", "model"])
 COST = Counter("llm_cost_usd_total", "Estimated LLM cost (USD)", ["service", "model"])
@@ -59,7 +62,19 @@ def build_prompt(q: str, chunks: list[Chunk]) -> str:
        stop=stop_after_attempt(int(os.getenv("LLM_RETRIES", "3"))),
        wait=wait_exponential(multiplier=0.5, max=4), reraise=True)
 async def _call(prompt: str):
-    return await client.chat.completions.create(
+    global _next
+    last = None
+    for _ in range(len(_CLIENTS)):
+        c = _CLIENTS[_next % len(_CLIENTS)]; _next += 1
+        try:
+            return await _create(c, prompt)
+        except RateLimitError as e:
+            last = e
+    raise last
+
+
+async def _create(c, prompt: str):
+    return await c.chat.completions.create(
         model=LLM_MODEL, temperature=0, max_tokens=1000, reasoning_effort="low",
         messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}])
 
