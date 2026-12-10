@@ -47,7 +47,7 @@ def ragas_scores(rows):
     from ragas.run_config import RunConfig
 
     llm = LangchainLLMWrapper(ChatOpenAI(
-        model=os.getenv("JUDGE_MODEL", "llama-3.3-70b-versatile"),
+        model=os.getenv("JUDGE_MODEL", "openai/gpt-oss-120b"),
         base_url=os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1"),
         api_key=os.environ["LLM_API_KEY"], temperature=0))
     emb = LangchainEmbeddingsWrapper(FastEmbedEmbeddings(model_name="BAAI/bge-small-en-v1.5"))

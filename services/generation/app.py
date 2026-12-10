@@ -12,7 +12,7 @@ from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_ex
 from common.obs import STAGE_LATENCY, SERVICE, instrument, log
 
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1")
-LLM_MODEL = os.getenv("LLM_MODEL", "llama-3.1-8b-instant")
+LLM_MODEL = os.getenv("LLM_MODEL", "openai/gpt-oss-20b")
 # USD per 1M tokens (input, output) — set to your model's published prices
 PRICE_IN = float(os.getenv("LLM_PRICE_IN_PER_M", "0.05"))
 PRICE_OUT = float(os.getenv("LLM_PRICE_OUT_PER_M", "0.08"))
@@ -60,7 +60,7 @@ def build_prompt(q: str, chunks: list[Chunk]) -> str:
        wait=wait_exponential(multiplier=0.5, max=4), reraise=True)
 async def _call(prompt: str):
     return await client.chat.completions.create(
-        model=LLM_MODEL, temperature=0, max_tokens=400,
+        model=LLM_MODEL, temperature=0, max_tokens=1000, reasoning_effort="low",
         messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}])
 
 
