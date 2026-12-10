@@ -71,6 +71,7 @@ async def ensure_collection():
 
 
 def clean(text: str) -> str:
+    text = text.encode("utf-8", "ignore").decode("utf-8", "ignore")  # drop broken surrogates
     text = text.replace("\x00", " ")
     text = re.sub(r"-\n(\w)", r"\1", text)        # de-hyphenate line breaks
     text = re.sub(r"[ \t]+", " ", text)
