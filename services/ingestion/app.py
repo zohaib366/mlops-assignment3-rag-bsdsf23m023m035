@@ -184,7 +184,11 @@ async def ingest_file(path: Path) -> dict:
     except Exception as e:
         DOCS.labels(SERVICE, "failed").inc()
         log(logger, 40, "ingestion_failed", file=path.name, doc_id=doc_id, error=str(e))
-        (STATE_DIR / f"{COLLECTION}_{doc_id}.failed").write_text(f"{path.name}: {e}")
+        if isinstance(e, ValueError):   # permanent problem (invalid file): remember it
+            (STATE_DIR / f"{COLLECTION}_{doc_id}.failed").write_text(f"{path.name}: {e}")
+        else:                          # transient (e.g. Qdrant not ready): release lock so it is retried
+            lock.unlink(missing_ok=True)
+            _seen.discard((path.name, path.stat().st_size, path.stat().st_mtime))
         return {"file": path.name, "doc_id": doc_id, "status": "failed", "error": str(e)}
 
 

@@ -10,4 +10,4 @@ for f in Domestic-Air-Travel-Policy-Wording.pdf Home-Insurance-Policy-Wording.pd
 done
 # International travel file has an odd name upstream; give it a clear one
 mv -f Policy-Wording-ScheduleEx.-Countries.pdf International-Air-Travel-Policy-Wording.pdf
-sha256sum *.pdf > SNAPSHOT_SHA256.txt; date -u > SNAPSHOT_DATE.txt; ls -la
+sha256sum *.pdf > ../SNAPSHOT_SHA256.txt; date -u > ../SNAPSHOT_DATE.txt; ls -la
